@@ -1,0 +1,10 @@
+/build/
+/build-*/
+/artifacts/
+/.cache/
+/.idea/
+/.vscode/
+*.user
+*.suo
+*.swp
+.DS_Store
