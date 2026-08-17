@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package edgefleet.telemetry.v1;
+
+// This schema is transport-ready. The verified default build uses the same fields through
+// an in-process adapter; generated gRPC bindings are a documented networking milestone.
+message Pose {
+  double x = 1;
+  double y = 2;
+}
+
+message Velocity {
+  double x = 1;
+  double y = 2;
+}
+
+enum Health {
+  HEALTH_UNSPECIFIED = 0;
+  HEALTH_NOMINAL = 1;
+  HEALTH_DEGRADED = 2;
+  HEALTH_FAILED = 3;
+}
+
+message TelemetryEvent {
+  uint32 schema_version = 1;
+  string run_id = 2;
+  string vehicle_id = 3;
+  uint64 sequence = 4;
+  uint64 source_time_ms = 5;
+  uint64 receive_time_ms = 6;
+  Pose pose = 7;
+  Velocity velocity = 8;
+  Health health = 9;
+  double battery_percent = 10;
+  string current_objective = 11;
+  uint32 capability_flags = 12;
+  fixed64 payload_checksum = 13;
+}
+
+message IngestAck {
+  uint64 accepted = 1;
+  uint64 rejected = 2;
+  string last_rejection = 3;
+}
+
+service TelemetryGateway {
+  rpc StreamTelemetry(stream TelemetryEvent) returns (stream IngestAck);
+}
