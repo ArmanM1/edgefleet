@@ -1,0 +1,22 @@
+# Five-minute demonstration input: 100 vehicles at 10 Hz for 10 simulated seconds.
+name=degraded-network-demo
+seed=2027
+vehicles=100
+messages_per_vehicle=100
+telemetry_hz=10
+pace_realtime=true
+queue_capacity=256
+workers=8
+grid_width=16
+grid_height=16
+battery_reserve_percent=10
+fault.loss_every=37
+fault.duplicate_every=43
+fault.reorder_every=31
+fault.corrupt_every=89
+fault.delay_ms=20
+fault.vehicle_failure_sequence=60
+map.change_after=2500
+map.block_from=0
+map.block_to=1
+restart_after=6000

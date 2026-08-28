@@ -1,0 +1,21 @@
+# Compact fault scenario for interactive development and CI.
+name=failure-injection
+seed=9001
+vehicles=20
+messages_per_vehicle=25
+telemetry_hz=10
+queue_capacity=32
+workers=4
+grid_width=8
+grid_height=8
+battery_reserve_percent=10
+fault.loss_every=17
+fault.duplicate_every=13
+fault.reorder_every=11
+fault.corrupt_every=19
+fault.delay_ms=75
+fault.vehicle_failure_sequence=16
+map.change_after=125
+map.block_from=0
+map.block_to=1
+restart_after=275

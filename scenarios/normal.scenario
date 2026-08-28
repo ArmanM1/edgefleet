@@ -1,0 +1,11 @@
+# Deterministic Milestone 1 smoke scenario.
+name=normal
+seed=42
+vehicles=10
+messages_per_vehicle=20
+telemetry_hz=10
+queue_capacity=64
+workers=4
+grid_width=8
+grid_height=8
+battery_reserve_percent=10
