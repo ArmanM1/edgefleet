@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-08-07",
+  "git_commit": "pre-publication working tree",
+  "host": {
+    "os": "Windows 11 Home 10.0.26200",
+    "cpu": "Intel Core i7-9700K CPU @ 3.60GHz",
+    "physical_cores": 8,
+    "logical_processors": 8,
+    "host_memory_kib": 16692084
+  },
+  "container": {
+    "docker_server": "29.0.1",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "allocated_cpus": 8,
+    "allocated_memory_bytes": 8283971584,
+    "image": "ubuntu:24.04",
+    "compiler": "g++ 13.3.0",
+    "cmake": "3.28.3",
+    "build_type": "Release"
+  },
+  "scenario": {
+    "path": "scenarios/demo.scenario",
+    "seed": 2027,
+    "vehicles": 100,
+    "messages_per_vehicle": 100,
+    "telemetry_hz": 10,
+    "configured_input_rate_messages_per_second": 1000,
+    "pace_realtime": true,
+    "queue_capacity": 256,
+    "workers": 8
+  },
+  "result": {
+    "deliveries": 10226,
+    "accepted": 9317,
+    "rejected_or_lost": 909,
+    "validation_counts": {
+      "corrupted": 111,
+      "duplicate": 217,
+      "out_of_order": 311,
+      "transport_loss": 270
+    },
+    "wall_runtime_ms": 9906,
+    "throughput_messages_per_second": 1032.30,
+    "latency_us": {"p50": 661, "p95": 12540, "p99": 335475},
+    "p95_under_50ms": true,
+    "peak_queue_depth": {"input": 131, "result": 256},
+    "planner_calls": 200,
+    "replans": 100,
+    "recovered_log_events": 10431,
+    "state_match": true,
+    "decision_match": true,
+    "decision_mismatches": 0
+  },
+  "sanitizers": {
+    "address_and_undefined": "pass",
+    "thread": "pass with Docker Desktop ASLR workaround documented in docs/TEST_MATRIX.md"
+  }
+}
